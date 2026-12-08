@@ -1,0 +1,4 @@
+<!doctype html><html lang="pt-BR"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>{% block title %}Conferir{% endblock %} · Compras</title><link rel="stylesheet" href="{{url_for('static',filename='app.css')}}">
+<header><div class="nav"><a class="brand" href="/">▤ &nbsp; Conferir</a><nav><a href="/">Conferências</a><a href="/avaliacao">Avaliação</a></nav><small>Ambiente de demonstração</small></div></header>
+<main>{% for category, msg in get_flashed_messages(with_categories=true) %}<aside class="{{category}}" role="{{'alert' if category == 'error' else 'status'}}">{{msg}}</aside>{% endfor %}{% block body %}{% endblock %}</main><script src="{{url_for('static',filename='app.js')}}" defer></script>
+<footer>Conferir &nbsp; / &nbsp; Compras e recebimentos fictícios</footer></html>

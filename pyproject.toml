@@ -1,0 +1,44 @@
+[project]
+name = "conferir"
+version = "1.0.0"
+description = "Conferência de notas fiscais para compras, com evidências e decisão humana."
+readme = "README.md"
+requires-python = ">=3.12"
+license = "MIT"
+license-files = ["LICENSE"]
+authors = [{ name = "Victor Paz" }]
+classifiers = [
+    "Programming Language :: Python :: 3.12",
+    "Framework :: Flask",
+    "Intended Audience :: Developers",
+]
+dependencies = [
+    "defusedxml>=0.7.1",
+    "flask>=3.1.3",
+    "scikit-learn>=1.9.1",
+]
+
+[project.optional-dependencies]
+dev = ["ruff>=0.8", "bandit>=1.8", "pip-audit>=2.7"]
+
+[project.scripts]
+conferir = "conferir.app:run"
+
+[tool.setuptools]
+packages = ["conferir"]
+
+[tool.setuptools.package-data]
+conferir = ["templates/*.html", "static/*"]
+
+[tool.ruff]
+line-length = 120
+target-version = "py312"
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "UP", "B", "C4", "S", "SIM"]
+
+[tool.ruff.lint.per-file-ignores]
+"tests/*" = ["S101", "S105", "S106"]
+
+[tool.bandit]
+exclude_dirs = [".venv", "tests"]

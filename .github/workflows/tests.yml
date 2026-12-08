@@ -1,0 +1,33 @@
+name: CI
+
+on:
+  push:
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+          cache: pip
+      - name: Instalar dependências
+        run: python -m pip install -r requirements.txt ruff bandit pip-audit
+      - name: Lint e formato
+        run: |
+          python -m ruff check .
+          python -m ruff format --check .
+      - name: Testes
+        run: python -m unittest discover -s tests -t . -v
+      - name: Avaliar cenários de conferência
+        run: python -m conferir.evaluate
+      - name: Análise estática de segurança
+        run: python -m bandit -q -c pyproject.toml -r conferir
+      - name: Vulnerabilidades nas dependências
+        run: python -m pip_audit -r requirements.txt
