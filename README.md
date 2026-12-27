@@ -5,6 +5,8 @@
 [![Licença MIT](https://img.shields.io/badge/licen%C3%A7a-MIT-green)](LICENSE)
 [![Segurança](https://img.shields.io/badge/seguran%C3%A7a-OWASP%20Top%2010-informational)](SECURITY.md)
 
+*[Read in English](README.en.md)*
+
 **Conferência de notas fiscais para compras, com evidências e decisão humana.**
 
 O Conferir cruza dados de uma NF-e em XML com o pedido de compra e os registros de recebimento. A aplicação destaca diferenças e reúne as informações para que o responsável revise e registre sua decisão.

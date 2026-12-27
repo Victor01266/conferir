@@ -2,6 +2,14 @@
 
 Formato baseado em [Keep a Changelog](https://keepachangelog.com/pt-BR/1.1.0/).
 
+## [1.0.1] - 2026-12-27
+
+### Adicionado
+- README em inglês.
+
+### Alterado
+- scikit-learn 1.10.0 e narwhals 2.31.0; `actions/checkout` 7 e `actions/setup-python` 7 no CI.
+
 ## [1.0.0] - 2026-12-08
 
 ### Adicionado

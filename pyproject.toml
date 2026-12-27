@@ -1,6 +1,6 @@
 [project]
 name = "conferir"
-version = "1.0.0"
+version = "1.0.1"
 description = "Conferência de notas fiscais para compras, com evidências e decisão humana."
 readme = "README.md"
 requires-python = ">=3.12"
